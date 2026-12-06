@@ -462,6 +462,23 @@ tfoot td{font-weight:650;border-top:1px solid var(--line2);border-bottom:0}
 .brand img{background:#1f2b26}
 </style>
 <style id="vb-skin">/* V27.64 · estética Vincular Business */html:root{--bg:#0B0B0D!important;--panel:#141417!important;--panel2:#1B1B1F!important;--panel3:#222226!important;--line:#27272A!important;--line2:#34343A!important;--tx:#F4F4F5!important;--mut:#A1A1AA!important;--mut2:#71717A!important;--ink:#0B0B0D!important;--acc:#FF841A!important;--acc2:#FFA552!important;--accTx:#0B0B0D!important;--accS:rgba(255,132,26,.18)!important;color-scheme:dark}input,select,textarea{background:#0F0F12!important;color:#F4F4F5!important}.top{background:rgba(11,11,13,.94)!important}.toast{background:#141417!important;color:#F4F4F5!important}.login{background:#0B0B0D!important}.lcard{background:#141417!important;color:#F4F4F5!important;border:1px solid #27272A}body,button,input,select,textarea{font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}</style>
+<style id="vb-login-skin">
+.vbl-on{display:grid!important;grid-template-columns:minmax(0,45%) 55%;grid-auto-rows:auto;align-content:center;justify-items:center;min-height:100vh;padding:24px 0!important;margin:0!important;max-width:none!important;width:100%!important;background:#0B0B0D!important;font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative}
+.vbl-on>*{grid-column:1}
+.vbl-card{width:min(460px,calc(100% - 32px))!important;max-width:460px!important;background:rgba(20,20,23,.85)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:18px!important;box-shadow:0 18px 50px rgba(0,0,0,.28)!important;padding:24px 22px!important;color:#F4F4F5;margin:0 auto!important}
+.vbl-show{grid-column:2!important;grid-row:1/span 20;align-self:stretch;justify-self:stretch;position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:48px;overflow:hidden;background:radial-gradient(900px 600px at 70% 20%,color-mix(in srgb,var(--vbl-acc) 30%,transparent),transparent 60%),radial-gradient(700px 500px at 20% 90%,color-mix(in srgb,var(--vbl-acc) 14%,transparent),transparent 60%),linear-gradient(160deg,#141017,#0B0B0D 60%)}
+.vbl-on h1,.vbl-on h2,.vbl-sw h2{font-family:inherit!important}
+.vbl-sw{max-width:520px;width:100%;color:#F4F4F5}.vbl-sw h2{font-size:34px;line-height:1.15;margin:0 0 8px;font-weight:700;letter-spacing:-.02em;color:#fff}.vbl-sw>p{margin:0 0 22px;color:#C9C9CE;font-size:16px}
+.vbl-k{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.vbl-k i{font-style:normal;font-size:26px;width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--vbl-acc) 20%,transparent)}.vbl-k small{display:block;color:#A1A1AA;font-size:13px}.vbl-k b{font-size:19px;color:#fff}
+.vbl-foot{margin-top:18px;text-align:center;font-size:12.5px;color:#A1A1AA}.vbl-foot b{color:#F4F4F5;letter-spacing:.04em}
+.vbl-foot div{display:flex;gap:10px;justify-content:center;margin-top:8px}.vbl-foot a{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:#A1A1AA;text-decoration:none}
+.vbl-card .vbb,.vbl-card>.row:has(a[href*="wa.me"]),.vbl-card>.credit,.vbl-card>div:has(>.vbfoot){display:none!important}
+.vbl-card .ubtn{background:#141417!important;border-color:#27272A!important;color:#F4F4F5!important}.vbl-card .ubtn *{color:inherit}
+.vbl-card .ubtn:hover{border-color:var(--vbl-acc)!important}
+.vbl-card>div:last-child:has(a[href*="wa.me"]){display:none!important}
+@media (max-width:1023px){.vbl-on{grid-template-columns:1fr}.vbl-show{display:none!important}}
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -3757,5 +3774,15 @@ function autopilot(){
   window.addEventListener('hashchange',()=>{if(new URLSearchParams(location.search).get('mesa'))return;if(location.hash==='#acceso'){if(U.standalone)goStaff()}else if(!U.standalone)goPublic()});
 })();
 </script>
+<script id="vb-login-skin">(function(){var C={"cont": ".login", "card": ".login > .lcard", "test": "", "acc": "#FF841A", "title": "Tu cafetería, en un solo lugar", "sub": "Mesas, barra, cocina, delivery y caja conectados.", "k": [["☕", "Comandas a la barra", "En segundos"], ["🪑", "Mesas y QR", "Pedidos desde la mesa"], ["💵", "Caja", "Cierre del turno al día"]]};
+function el(t,c,h){var e=document.createElement(t);e.className=c;e.innerHTML=h;return e;}
+function tick(){var cont=document.querySelector(C.cont);document.querySelectorAll('.vbl-on').forEach(function(x){if(x!==cont)x.classList.remove('vbl-on');});if(!cont)return;
+ cont.classList.remove('vbl-on');var vis=getComputedStyle(cont).display!=='none'&&!cont.hidden&&cont.getClientRects().length>0;
+ var ok=vis&&(!C.test||cont.textContent.indexOf(C.test)>=0);var card=document.querySelector(C.card);
+ if(!ok||!card){cont.classList.remove('vbl-on');cont.querySelectorAll(':scope>.vbl-show,:scope>.vbl-foot').forEach(function(x){x.remove();});return;}
+ cont.classList.add('vbl-on');cont.style.setProperty('--vbl-acc',C.acc);card.classList.add('vbl-card');
+ if(!cont.querySelector(':scope>.vbl-show'))cont.appendChild(el('aside','vbl-show','<div class="vbl-sw"><h2>'+C.title+'</h2><p>'+C.sub+'</p>'+C.k.map(function(k){return '<div class="vbl-k"><i>'+k[0]+'</i><div><small>'+k[1]+'</small><b>'+k[2]+'</b></div></div>';}).join('')+'</div>'));
+ if(!cont.querySelector(':scope>.vbl-foot')){var f=el('footer','vbl-foot','Desarrollado por <b>VINCULAR BUSINESS</b><div><a href="https://wa.me/5493874484132?text='+encodeURIComponent('Hola Vincular Business! Quiero información sobre el sistema.')+'" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">💬</a><a href="https://www.vincularbusiness.com.ar/" target="_blank" rel="noopener" title="Web" aria-label="Web">🌐</a><a href="mailto:vincularbusiness@gmail.com" title="Correo" aria-label="Correo">✉️</a></div>');card.insertAdjacentElement('afterend',f);}}
+setInterval(tick,400);document.addEventListener('DOMContentLoaded',tick);})();</script>
 </body>
 </html>
