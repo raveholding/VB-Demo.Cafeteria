@@ -8,3 +8,7 @@ Demo HTML5 de un solo archivo (`index.html`), sin dependencias ni servidor. Caf�
 - Los datos se guardan en el navegador (localStorage). Todos los datos son de ejemplo.
 
 Desarrollado por VINCULAR BUSINESS · Sistema RAVE.
+
+## V27.64 · estética final de Vincular Business (06/12/2026)
+- Negro #0B0B0D y naranja #FF841A como el resto de las demos (sólo colores y letra: no cambia ninguna función ni dato). Plan VB Pro.
+- Se aplica con `python3 <AlmacenRAVE>/tools/demos/vb_skin.py cafeteria index.html` (idempotente).
