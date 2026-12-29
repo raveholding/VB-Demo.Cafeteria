@@ -28,7 +28,7 @@
   }
  ],
  "id": "./?app=sistema",
- "name": "Cafetería Demo · Sistema",
+ "name": "Cafetería y Heladería Demo · Sistema",
  "short_name": "Cafetería",
  "description": "Sistema de gestión: ventas, caja, stock, clientes, reparto y seguridad.",
  "start_url": "./#acceso",
